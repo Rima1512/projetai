@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%">
+  <!-- Arrière-plan Dark Mode -->
+  <rect width="1000" height="650" fill="#0d1117" rx="15" />
+  
+  <!-- Grille de fond subtile -->
+  <path d="M 0,100 L 1000,100 M 0,200 L 1000,200 M 0,300 L 1000,300 M 0,400 L 1000,400 M 0,500 L 1000,500 M 100,0 L 100,650 M 200,0 L 200,650 M 300,0 L 300,650 M 400,0 L 400,650 M 500,0 L 500,650 M 600,0 L 600,650 M 700,0 L 700,650 M 800,0 L 800,650 M 900,0 L 900,650" stroke="#1f2937" stroke-width="0.5" fill="none" opacity="0.3" />
+
+  <!-- Définitions de Gradients et de Filtres de lueur (Glow) -->
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#7e22ce" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#0891b2" />
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.15)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.02)" />
+    </linearGradient>
+    
+    <filter id="glowBlue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glowPurple" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Titre Principal -->
+  <text x="50" y="55" font-family="'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" letter-spacing="1">ECHO : SCHÉMA D'ARCHITECTURE SYSTÈME</text>
+  <text x="50" y="80" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" fill="#9ca3af">Flux de données autonome pour le traitement et la classification des e-mails</text>
+
+  <!-- LIGNES DE LIAISON (Flèches) -->
+  <!-- Gmail API -> Backend -->
+  <path d="M 230,225 L 350,225" stroke="#3b82f6" stroke-width="3" fill="none" marker-end="url(#arrow)" />
+  <text x="245" y="215" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#60a5fa" text-anchor="middle">Récupération</text>
+
+  <!-- Backend -> LLM -->
+  <path d="M 440,265 L 440,360" stroke="#a855f7" stroke-width="3" fill="none" />
+  <text x="450" y="320" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#c084fc">Analyse sémantique</text>
+
+  <!-- LLM -> Classification -->
+  <path d="M 370,410 L 250,410" stroke="#06b6d4" stroke-width="2.5" fill="none" />
+  
+  <!-- LLM -> Brouillon -->
+  <path d="M 510,410 L 630,410" stroke="#a855f7" stroke-width="2.5" fill="none" />
+
+  <!-- Backend -> Dashboard -->
+  <path d="M 530,225 L 750,225" stroke="#3b82f6" stroke-width="3" fill="none" />
+  <text x="640" y="215" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#60a5fa" text-anchor="middle">Affichage temps réel</text>
+
+  <!-- BALISES DE FLÈCHES -->
+  <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+  </marker>
+
+  <!-- BLOCS / NŒUDS -->
+  
+  <!-- 1. Gmail API Inbox -->
+  <g transform="translate(50, 165)" filter="url(#glowBlue)">
+    <rect width="180" height="120" rx="12" fill="url(#blueGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+    <text x="90" y="45" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">📬 Gmail API</text>
+    <text x="90" y="70" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" fill="#93c5fd" text-anchor="middle">Boîte de Réception</text>
+    <text x="90" y="88" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" fill="#bfdbfe" text-anchor="middle">Protocole sécurisé OAuth2</text>
+  </g>
+
+  <!-- 2. FastAPI Backend (Centre) -->
+  <g transform="translate(350, 165)" filter="url(#glowBlue)">
+    <rect width="180" height="120" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+    <text x="90" y="45" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">⚡ FastAPI</text>
+    <text x="90" y="70" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Serveur Backend</text>
+    <text x="90" y="88" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" fill="#38bdf8" text-anchor="middle">Routage Asynchrone</text>
+  </g>
+
+  <!-- 3. Llama 3.3 LLM -->
+  <g transform="translate(370, 360)" filter="url(#glowPurple)">
+    <rect width="140" height="100" rx="12" fill="url(#purpleGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+    <text x="70" y="40" font-family="'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">🧠 Llama 3.3</text>
+    <text x="70" y="62" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#e9d5ff" text-anchor="middle">Moteur IA (Groq)</text>
+    <text x="70" y="78" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#f3e8ff" text-anchor="middle">Modèle 70B Versatile</text>
+  </g>
+
+  <!-- 4. Classification -->
+  <g transform="translate(50, 360)">
+    <rect width="200" height="100" rx="12" fill="#111827" stroke="#06b6d4" stroke-width="1.5" />
+    <text x="100" y="30" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="bold" fill="#06b6d4" text-anchor="middle">🏷️ Triage Intelligent</text>
+    <text x="100" y="55" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Action Required / Security</text>
+    <text x="100" y="75" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Personal / Informational</text>
+  </g>
+
+  <!-- 5. Brouillon IA -->
+  <g transform="translate(630, 360)">
+    <rect width="180" height="100" rx="12" fill="#111827" stroke="#a855f7" stroke-width="1.5" />
+    <text x="90" y="35" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="bold" fill="#c084fc" text-anchor="middle">✍️ Génération de Brouillon</text>
+    <text x="90" y="60" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Réponses adaptées</text>
+    <text x="90" y="75" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">automatiquement</text>
+  </g>
+
+  <!-- 6. Glassmorphism Dashboard -->
+  <g transform="translate(750, 165)" filter="url(#glowBlue)">
+    <rect width="200" height="120" rx="12" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+    <text x="100" y="45" font-family="'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">💻 Interface Dashboard</text>
+    <text x="100" y="70" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Design Glassmorphism</text>
+    <text x="100" y="88" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Vanilla JS &amp; CSS</text>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo | Autonomous Inbox Manager</title>
+  <meta name="description" content="Intelligent AI Agent for managing and responding to your emails autonomously.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-card glass">
+      <div class="logo">
+        <h1 class="text-gradient">Echo</h1>
+      </div>
+      <h3>Autonomous Inbox Manager</h3>
+      <p>Synchronize your Gmail account to manage, triage, and reply to emails autonomously using AI.</p>
+      <button class="btn btn-primary" id="btn-login">Connect Gmail Account</button>
+    </div>
+  </div>
+
+  <div id="app" class="dashboard hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div class="logo">
+        <h1 class="text-gradient">Echo</h1>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" id="nav-inbox">
+          <span class="icon">📥</span> Inbox
+          <span class="badge" id="unread-count">0</span>
+        </button>
+        <button class="nav-item" id="nav-drafts">
+          <span class="icon">📝</span> AI Drafts
+        </button>
+        <button class="nav-item" id="nav-priority">
+          <span class="icon">🔥</span> Priority
+        </button>
+        <button class="nav-item" id="nav-archive">
+          <span class="icon">📦</span> Archive
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-account glass hidden" id="user-account-container">
+          <span class="user-email" id="user-email">email@gmail.com</span>
+          <button class="btn-logout" id="btn-logout" title="Logout">↩ Logout</button>
+        </div>
+        <div class="agent-status glass">
+          <div class="status-indicator online"></div>
+          <span>Agent Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Email List -->
+    <main class="inbox-container">
+      <header class="inbox-header glass">
+        <div class="header-left">
+          <h2>Inbox</h2>
+          <p id="triage-status">Agent is triaging 0 new emails...</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary glass" id="btn-sync">Sync Now</button>
+        </div>
+      </header>
+
+      <div class="inbox-content" id="email-list">
+        <!-- Emails will be injected here -->
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Syncing with your inbox...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Email Detail / Agent View -->
+    <section class="detail-container glass" id="email-detail">
+      <div class="empty-detail">
+        <div class="placeholder-icon">🤖</div>
+        <h3>Select an email to view AI insights</h3>
+        <p>Echo will automatically analyze the content and draft a response for you.</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

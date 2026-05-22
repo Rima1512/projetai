@@ -1,0 +1,24 @@
+# Dependency directories
+node_modules/
+
+# Python compiled files and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+backend/__pycache__/
+
+# Credentials and environment secrets
+.env
+backend/.env
+credentials.json
+backend/credentials.json
+token.json
+backend/token.json
+
+# Local runtime data / caches
+backend/drafts.json
+
+# OS files
+.DS_Store
+Thumbs.db
